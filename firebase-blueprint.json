@@ -1,0 +1,47 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile and preferences",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "theme": { "type": "string", "enum": ["light", "dark"] },
+        "notificationsEnabled": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email"]
+    },
+    "NewsArticle": {
+      "title": "News Article",
+      "description": "A financial news article or announcement",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "content": { "type": "string" },
+        "summary": { "type": "string" },
+        "sourceUrl": { "type": "string" },
+        "originalSource": { "type": "string" },
+        "category": { "type": "string", "enum": ["Buyback", "Rights Issue", "Bonus Issue", "Demerger", "Merger", "Other"] },
+        "symbol": { "type": "string" },
+        "companyName": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "isAIGenerated": { "type": "boolean" }
+      },
+      "required": ["title", "content", "category", "timestamp", "sourceUrl"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User settings and profiles"
+    },
+    "/news": {
+      "schema": "NewsArticle",
+      "description": "Real-time news stories"
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "BharatEquity Real-Time News",
+  "description": "Real-time, zero-fabrication news and summaries for Indian equity markets including Buybacks, Bonus issues, and Mergers.",
+  "requestFramePermissions": ["notifications"],
+  "majorCapabilities": []
+}
